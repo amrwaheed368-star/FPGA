@@ -1,5 +1,5 @@
 module memory#(parameter AWIDTH = 5 ,DWIDTH = 8)(
-    input wire cl,
+    input wire clk,
     input wire wr,
     input wire rd,
     input [AWIDTH-1:0] addr ,

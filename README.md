@@ -177,9 +177,9 @@ done
 
 That loop compiles each folder as a whole, so it skips the folders that need a
 hand-picked file list: `NTI_12_7` (one testbench needs `my_custom_reg` from
-`NTI_11_7`), `NTI_14_7` and `NTI_15_7` (the memory module, see Known issues),
-and `NTI_16_7` (two files declare module `fsm_2`). Use the single-testbench
-command above with an explicit file list for those.
+`NTI_11_7`), `NTI_15_7` (its testbench targets the memory module in
+`NTI_14_7`) and `NTI_16_7` (two files declare module `fsm_2`). Use the
+single-testbench command above with an explicit file list for those.
 
 ### Vivado
 
@@ -204,8 +204,8 @@ Every testbench was compiled and run with Icarus Verilog 11.0. Results:
 | `NTI_13_7/tb_casexz_modules.v` | both case modules | pass, output table printed |
 | `NTI_14_7/tb_my_counter.v` | both counter files | pass, "All Counter tests passed" |
 | `NTI_14_7/tb_my_parity.v` | `my_parity_gen.v` | pass, "All Parity tests passed" |
-| `NTI_14_7/tb_my_memory.v` | `memory.sv` | does not elaborate, see Known issues |
-| `NTI_15_7/tb_my_custom_mem.v` | `NTI_14_7/memory.sv` | does not elaborate, same cause |
+| `NTI_14_7/tb_my_memory.v` | `memory.sv` | pass, "All Memory tests passed" |
+| `NTI_15_7/tb_my_custom_mem.v` | `NTI_14_7/memory.sv` | pass, "All Memory tests passed" |
 | `NTI_16_7/tb_my_custom_fsm.v` | `my_custom_fsm.v` | pass, "All FSM tests passed" |
 | `NTI_19_7/tb_my_debouncer.v` | `my_debouncer.v` | pass |
 | `NTI_19_7/tb_my_edge.v` | both edge detectors | pass, "Edge Detector Tests Finished" |
@@ -217,11 +217,10 @@ Every testbench was compiled and run with Icarus Verilog 11.0. Results:
 
 ## Known issues
 
-1. `NTI_14_7/memory.sv` declares its clock port as `cl` but uses `clk` in the
-   body, so it does not elaborate in Icarus Verilog (or any other tool) and
-   `tb_my_memory` / `tb_my_custom_mem` cannot run. The fix is one word:
-   `input wire clk`. It is left as committed so the lab files stay as they were
-   submitted.
+1. Fixed 13 December 2026: `NTI_14_7/memory.sv` declared its clock port as `cl`
+   while the body used `clk`, so the module did not elaborate and
+   `tb_my_memory` / `tb_my_custom_mem` could not run. The port is now `clk`,
+   and both memory testbenches pass.
 2. `NTI_16_7/fsm_red.sv` and `NTI_16_7/fsm_multi.sv` both declare module
    `fsm_2`. They are alternatives, not a pair; compile one at a time.
 3. The `.zip` files are binary Vivado archives. They are not needed for
